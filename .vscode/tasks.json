@@ -6,11 +6,13 @@
             "type": "shell",
             "command": "g++",
             "args": [
-                "-g",
-                "${workspaceFolder}/src/main.cpp",
-                "${workspaceFolder}/src/patient_manager.cpp",
-                "-o",
-                "${workspaceFolder}/build/app.exe"
+                        "-g",
+                        "${workspaceFolder}/src/main.cpp",
+                        "${workspaceFolder}/src/patient_manager.cpp",
+                        "${workspaceFolder}/src/resource_manager.cpp",
+                        "${workspaceFolder}/src/allocation_engine.cpp",
+                        "-o",
+                        "${workspaceFolder}/build/app.exe"
             ],
             "group": {
                 "kind": "build",

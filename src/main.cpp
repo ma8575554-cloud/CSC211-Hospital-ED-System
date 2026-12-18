@@ -1,33 +1,26 @@
 #include <iostream>
 #include "types.h"
+#include "patient_manager.h"
+
+using namespace std;
 
 int main() {
-    Patient p;
-    p.id = 1;
-    p.arrivalTime = 0;
-    p.severity = CRITICAL;
-    p.treatmentReq = T_CARDIAC;
-    p.priorityScore = 100.0;
-    p.waitingTime = 0;
-    p.status = WAITING;
+    PatientManager pm;
 
-    Doctor d;
-    d.id = 1;
-    d.name = "Dr. Ali";
-    d.capabilities = { T_GENERAL, T_ISOLATION };
-    d.available = true;
-    d.busyUntil = 0;
+    // 3 patients add karo
+    pm.addPatient({1, 0, 1, T_CARDIAC, 0, 0, WAITING}, 0);  // Critical
+    pm.addPatient({2, 0, 3, T_GENERAL, 0, 0, WAITING}, 0);  // Moderate
+    pm.addPatient({3, 0, 5, T_GENERAL, 0, 0, WAITING}, 0);  // Minor
 
-    Room r;
-    r.id = 1;
-    r.type = "General";
-    r.supported = { T_GENERAL };
-    r.available = true;
+    cout << "Waiting patients: " << pm.waitingCount() << endl;
 
-    std::cout << "Patient ID: " << p.id << " | Severity: " << p.severity << std::endl;
-    std::cout << "Doctor: " << d.name << " | Available: " << d.available << std::endl;
-    std::cout << "Room: " << r.type << " | Available: " << r.available << std::endl;
-    std::cout << "Setup OK!" << std::endl;
+    // t=2 par kaun pehle?
+    cout << "Next patient at t=2: ID " << pm.getNextPatient(2) << endl;
+
+    // t=10 par patient 2 ki condition kharab ho gayi (3 -> 1)
+    pm.deteriorate(2, 1, 10);
+    cout << "Next patient at t=10 (after deterioration): ID "
+         << pm.getNextPatient(10) << endl;
 
     return 0;
 }

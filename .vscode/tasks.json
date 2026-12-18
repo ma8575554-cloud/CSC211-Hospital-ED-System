@@ -11,6 +11,7 @@
                         "${workspaceFolder}/src/patient_manager.cpp",
                         "${workspaceFolder}/src/resource_manager.cpp",
                         "${workspaceFolder}/src/allocation_engine.cpp",
+                        "${workspaceFolder}/src/simulation_engine.cpp",
                         "-o",
                         "${workspaceFolder}/build/app.exe"
             ],
